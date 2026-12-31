@@ -1,0 +1,30 @@
+name: CI
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libdbus-1-dev libudev-dev libssl-dev pkg-config python3
+      - uses: actions/checkout@v4
+        with:
+          repository: open-audioctl/contract
+          path: _sdk/contract
+          persist-credentials: false
+      - run: _sdk/contract/scripts/export-sdk.sh --contract-only --dev-config .
+      - name: Install Rust 1.100.1
+        run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - run: cargo test --locked --workspace --all-features

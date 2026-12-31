@@ -1,0 +1,25 @@
+[package]
+name = "open-audioctl-transport-linux"
+description = "Linux platform transport adapters for open-audioctl drivers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+readme = "../../README.md"
+keywords = ["audio", "bluetooth", "hid", "linux"]
+categories = ["hardware-support", "os::linux-apis"]
+
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bluer.workspace = true
+futures-util.workspace = true
+hidapi.workspace = true
+open-audioctl-contract.workspace = true
+open-audioctl-transport.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+zbus.workspace = true

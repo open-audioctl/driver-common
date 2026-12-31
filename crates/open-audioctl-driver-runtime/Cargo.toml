@@ -1,0 +1,27 @@
+[package]
+name = "open-audioctl-driver-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+readme = "../../README.md"
+keywords = ["audio", "driver", "rpc", "stdio"]
+categories = ["multimedia::audio"]
+
+repository.workspace = true
+description = "Shared DriverRpc v1 stdio runtime, Tokio stream adapters, and firmware job helpers for open-audioctl drivers"
+
+[lints]
+workspace = true
+
+[dependencies]
+base64.workspace = true
+open-audioctl-contract.workspace = true
+open-audioctl-transport.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["io-std"] }
+
+[dev-dependencies]
+open-audioctl-conformance.workspace = true
+open-audioctl-transport = { workspace = true, features = ["test-util"] }

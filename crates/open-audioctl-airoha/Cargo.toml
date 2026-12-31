@@ -1,0 +1,23 @@
+[package]
+name = "open-audioctl-airoha"
+description = "OS- and runtime-agnostic Airoha RACE framing and FOTA protocol library"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+readme = "../../README.md"
+keywords = ["audio", "airoha", "firmware", "bluetooth"]
+categories = ["hardware-support"]
+
+repository.workspace = true
+
+[dependencies]
+open-audioctl-transport.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+open-audioctl-transport = { workspace = true, features = ["test-util"] }
+tokio = { workspace = true, features = ["macros", "rt"] }
+
+[lints]
+workspace = true
